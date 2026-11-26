@@ -32,7 +32,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: 3.4.7
+          ruby-version: 3.4.12
           bundler-cache: true
       - name: Install tesseract and imagemagick
         run: |
@@ -54,7 +54,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: 3.4.7
+          ruby-version: 3.4.12
           bundler-cache: true
       - name: rake db:abort_if_pending_migrations
         env:
