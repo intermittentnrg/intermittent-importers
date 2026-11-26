@@ -129,8 +129,8 @@ class EntsoeFms
     include SemanticLogger::Loggable
 
     TARGET = EntsoeCsv::Price
-    DIR = '/TP_export/EnergyPrices_12.1.D_r3/'
-    FILE_FORMAT = '%Y_%m_EnergyPrices_12.1.D_r3.csv'
+    DIR = '/TP_export/EnergyPrices_12.1.D_r3.1/'
+    FILE_FORMAT = '%Y_%m_EnergyPrices_12.1.D_r3.1.csv'
   end
 
   class Transmission < Base
