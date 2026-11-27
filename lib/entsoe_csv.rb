@@ -134,6 +134,7 @@ module EntsoeCsv
 
     VALIDATION_GEN = {
       all: {
+        all: { min: -2_147_483_648, max: 2_147_483_648 }, # generation_data.value is a 32-bit integer
         solar: { max: 100_000_000 },
         hydro_pumped_storage: { min: -100_000_000 },
         hydro_run_of_river_and_poundage: { min: -100_000_000 },

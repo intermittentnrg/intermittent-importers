@@ -12,6 +12,19 @@ RSpec.describe Validate do
   end
 
   describe '.validate_generation' do
+    it 'applies the all-type bounds when the type has no specific range' do
+      rules = { 'all' => { 'all' => { 'min' => -1000, 'max' => 1000 }, 'solar' => { 'max' => 500 } } }.with_indifferent_access
+      points = [
+        { country: 'CAISO', production_type: 'wind', value: 1500, time: Time.now },
+        { country: 'CAISO', production_type: 'wind', value: 500, time: Time.now },
+        { country: 'CAISO', production_type: 'solar', value: 600, time: Time.now }
+      ]
+
+      result = described_class.validate_generation(points, rules)
+      expect(result).to have(1).item
+      expect(result.first[:value]).to eq(500)
+    end
+
     it 'filters out values outside the specified range' do
       points = [
         { country: 'CAISO', production_type: 'solar', value: 500, time: Time.now },

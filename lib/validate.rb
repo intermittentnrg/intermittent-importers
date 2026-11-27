@@ -12,9 +12,10 @@ class Validate
 
         rule = rules.dig(area_code, p[:production_type]) || {}
         rule_all = rules.dig('all', p[:production_type]) || {}
+        rule_default = rules.dig('all', 'all') || {}
 
-        min = rule[:min] || rule_all[:min]
-        max = rule[:max] || rule_all[:max]
+        min = rule[:min] || rule_all[:min] || rule_default[:min]
+        max = rule[:max] || rule_all[:max] || rule_default[:max]
 
         valid = if min && max
                   (min...max).include?(p[:value])
