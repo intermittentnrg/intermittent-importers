@@ -153,7 +153,8 @@ module Aeso
       end
     end
 
-    TZ_MST = TZInfo::Timezone.get('MST')
+    # Column is labelled MST, which AESO reports year-round (no daylight saving).
+    TZ_MST = TZInfo::Timezone.get('Etc/GMT+7')
 
     def initialize
       super

@@ -9,7 +9,7 @@ require 'chronic'
 
 module Caiso
   class Base
-    TZ = TZInfo::Timezone.get('US/Pacific')
+    TZ = TZInfo::Timezone.get('America/Los_Angeles')
     def self.source_id
       'caiso'
     end
@@ -267,7 +267,7 @@ module Caiso
     include SemanticLogger::Loggable
 
     SOURCE_ID = 'caiso'
-    TZ = TZInfo::Timezone.get('US/Pacific')
+    TZ = TZInfo::Timezone.get('America/Los_Angeles')
     URL = 'https://oasis.caiso.com/oasisapi/SingleZip'
 
     def initialize
