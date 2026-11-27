@@ -12,7 +12,8 @@ module Ieso
   class Base
     include SemanticLogger::Loggable
 
-    TZ = TZInfo::Timezone.get('EST')
+    # IESO reports use EST (UTC-5) year-round, with no daylight saving.
+    TZ = TZInfo::Timezone.get('Etc/GMT+5')
     FUEL_MAP = {
       'NUCLEAR' => 'nuclear',
       'GAS' => 'fossil_gas',
